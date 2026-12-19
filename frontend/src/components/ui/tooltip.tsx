@@ -139,29 +139,24 @@ export interface TooltipTriggerProps {
 
 export const TooltipTrigger = React.forwardRef<HTMLSpanElement, TooltipTriggerProps>(
   ({ children, className }, ref) => {
-    const { setOpen, contentId } = useTooltipContext("TooltipTrigger");
+    const { open, setOpen, contentId } = useTooltipContext("TooltipTrigger");
 
     return (
       <span
         ref={ref}
         role="none"
-        // Inline-flex so the wrapper doesn't change the button's layout.
         className={cn("inline-flex", className)}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        // Dismiss on Escape anywhere in the trigger area.
         onKeyDown={(e) => {
           if (e.key === "Escape") setOpen(false);
         }}
-        // Wire the child to the tooltip content via aria-describedby.
-        // We clone the child to inject the attribute without breaking its ref.
-        // If the child is not a valid React element we render it as-is.
       >
         {React.isValidElement(children)
           ? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-              "aria-describedby": contentId,
+              "aria-describedby": open ? contentId : undefined,
             })
           : children}
       </span>
