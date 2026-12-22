@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { calculateProgress } from "@/lib/utils";
 
 interface CampaignStatusBadgeProps {
@@ -76,19 +75,19 @@ export function CampaignStatusBadge({
     {
       threshold: 25,
       label: "25%",
-      tooltipText: "25% milestone reached",
+      ariaLabel: "25% milestone reached",
       className: "bg-primary/15 text-primary hover:bg-primary/25 border-transparent",
     },
     {
       threshold: 50,
       label: "50%",
-      tooltipText: "50% milestone reached",
+      ariaLabel: "50% milestone reached",
       className: "bg-warm/10 text-warm hover:bg-warm/20 border-transparent",
     },
     {
       threshold: 75,
       label: "75%",
-      tooltipText: "75% milestone reached",
+      ariaLabel: "75% milestone reached",
       className: "bg-warm/20 text-warm hover:bg-warm/30 border-transparent",
     },
     {
@@ -98,9 +97,9 @@ export function CampaignStatusBadge({
           <span aria-hidden="true">🎉</span> Goal Reached
         </>
       ),
-      tooltipText: "100% funded — Goal Reached!",
+      ariaLabel: "100% funded — Goal Reached",
       className:
-        "bg-gradient-to-r from-amber-500 via-emerald-500 to-teal-500 text-white font-extrabold border-transparent shadow-sm hover:brightness-110 animate-pulse motion-reduce:animate-none",
+        "bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold border-transparent shadow-sm hover:brightness-110 animate-pulse motion-reduce:animate-none",
     },
   ];
 
@@ -131,18 +130,14 @@ export function CampaignStatusBadge({
         {displayStatus}
       </Badge>
       {achievedMilestones.map((m) => (
-        <Tooltip key={m.threshold}>
-          <TooltipTrigger className="relative">
-            <Badge
-              variant="outline"
-              className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${m.className}`}
-              {...(m.threshold === 100 ? { role: "img", "aria-label": "Goal Reached" } : {})}
-            >
-              {m.label}
-            </Badge>
-          </TooltipTrigger>
-          <TooltipContent side="top">{m.tooltipText}</TooltipContent>
-        </Tooltip>
+        <Badge
+          key={m.threshold}
+          variant="outline"
+          className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${m.className}`}
+          aria-label={m.ariaLabel}
+        >
+          {m.label}
+        </Badge>
       ))}
     </div>
   );
