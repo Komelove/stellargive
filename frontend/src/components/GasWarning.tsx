@@ -8,6 +8,7 @@ import { useWallet } from "@/lib/WalletProvider";
 import { Skeleton } from "@/components/ui/skeleton";
 import { IconButton } from "@/components/ui/icon-button";
 import { AlertTriangle, X } from "lucide-react";
+import { formatTokenAmount } from "@/utils/format";
 
 // Inclusion (base) fee for a Soroban transaction, in stroops.
 export const BASE_FEE_STROOPS = 100;
@@ -21,13 +22,6 @@ interface GasWarningProps {
   feeError?: boolean;
   onRetry?: () => void;
   onDismiss?: () => void;
-}
-
-function formatFeeXlm(stroops: number): string {
-  const n = BigInt(stroops);
-  const intPart = (n / 10_000_000n).toString();
-  const decRaw = (n % 10_000_000n).toString().padStart(7, "0");
-  return `${intPart}.${decRaw}`;
 }
 
 /** Splits a total fee into base + resource parts that always sum to the total. */
@@ -85,15 +79,15 @@ function FeeBreakdownPopover({ totalStroops }: { totalStroops: number }) {
           <dl className="space-y-1">
             <div className="flex justify-between gap-2">
               <dt>Base fee</dt>
-              <dd className="font-mono">{formatFeeXlm(base)} XLM</dd>
+              <dd className="font-mono">{formatTokenAmount(BigInt(base), 7)} XLM</dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt>Resource fee (est.)</dt>
-              <dd className="font-mono">{formatFeeXlm(resource)} XLM</dd>
+              <dd className="font-mono">{formatTokenAmount(BigInt(resource), 7)} XLM</dd>
             </div>
             <div className="flex justify-between gap-2 border-t pt-1 font-semibold">
               <dt>Total</dt>
-              <dd className="font-mono">{formatFeeXlm(totalStroops)} XLM</dd>
+              <dd className="font-mono">{formatTokenAmount(BigInt(totalStroops), 7)} XLM</dd>
             </div>
           </dl>
           <a
@@ -181,9 +175,9 @@ export function GasWarning({
             <p className="font-semibold">Insufficient XLM Balance</p>
             <p className="mt-1">
               You do not have enough XLM to cover the network fee. Estimated fee is{" "}
-              <span className="font-mono">{formatFeeXlm(estimatedFeeStroops!)} XLM</span>, but your
+              <span className="font-mono">{formatTokenAmount(BigInt(estimatedFeeStroops!), 7)} XLM</span>, but your
               balance is{" "}
-              <span className="font-mono">{formatFeeXlm(Number(balanceStroops))} XLM</span>.
+              <span className="font-mono">{formatTokenAmount(balanceStroops, 7)} XLM</span>.
             </p>
             {network === "testnet" && (
               <p className="mt-2 text-xs">
@@ -222,7 +216,7 @@ export function GasWarning({
       >
         <p className="font-medium">
           Estimated network fee:{" "}
-          <span className="font-mono">{formatFeeXlm(estimatedFeeStroops)} XLM</span>
+          <span className="font-mono">{formatTokenAmount(BigInt(estimatedFeeStroops), 7)} XLM</span>
           <FeeBreakdownPopover totalStroops={estimatedFeeStroops} />
         </p>
         <p className="mt-0.5 text-xs text-primary/80">
